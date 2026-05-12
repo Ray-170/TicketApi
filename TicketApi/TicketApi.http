@@ -1,0 +1,39 @@
+@baseUrl = http://localhost:5160
+
+### 创建第一个工单
+POST {{baseUrl}}/api/tickets
+Content-Type: application/json
+
+{
+  "title": "登录页面打不开",
+  "description": "点登录按钮后提示 500 错误"
+}
+
+### 创建第二个工单
+POST {{baseUrl}}/api/tickets
+Content-Type: application/json
+
+{
+  "title": "数据库迁移失败",
+  "description": "执行 EF 迁移时提示表已存在"
+}
+
+### 获取所有工单
+GET {{baseUrl}}/api/tickets
+
+### 获取所有 Open 状态的工单
+GET {{baseUrl}}/api/tickets?status=Open
+
+### 获取单个工单 (把 1 换成实际 id)
+GET {{baseUrl}}/api/tickets/1
+
+### 更新工单状态 (把 1 换成实际 id)
+PUT {{baseUrl}}/api/tickets/1
+Content-Type: application/json
+
+{
+  "status": "InProgress"
+}
+
+### 删除工单 (把 1 换成实际 id)
+DELETE {{baseUrl}}/api/tickets/1
